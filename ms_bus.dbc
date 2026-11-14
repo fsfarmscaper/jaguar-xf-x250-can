@@ -56,13 +56,16 @@ BO_ 168 c_FSJB_DoorStatus_0x0A8: 8 Vector__XXX
 
 
 BO_ 200 c_MS_IPC_Unknown_0x0C8: 8 Vector__XXX
+BO_ 224 c_MS_TurnHazardIndicator_0x0E0: 2 Vector__XXX
+ SG_ c_LeftTurnSignal : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ c_RightTurnSignal : 9|1@1+ (1,0) [0|1] "" Vector__XXX
 BO_ 264 c_MS_IPC_Unknown_0x108: 8 Vector__XXX
  SG_ c_RPM       : 20|13@0+ (1,0) [0|8191] "rpm" Vector__XXX
 BO_ 360 c_MS_IPC_TurnIndicatorRequest_0x168: 8 Vector__XXX
  SG_ c_TurnSwitchState : 0|4@1+ (1,0) [0|15] "" Vector__XXX
 
 BO_ 392 c_MS_IPC_Odometer_0x188: 8 Vector__XXX
- SG_ c_Odometer_KM_Raw   : 32|24@1+  (1,0) [0|16777215] "" Vector__XXX
+ SG_ c_Odometer_KM_Raw   : 39|24@0+  (0.1,0) [0|1677721.5] "km" Vector__XXX
  SG_ i_AliveToggle_b0    : 6|1@1+ (1,0) [0|1] "" Vector__XXX
 
 BO_ 424 c_MS_RJB_BMS_Battery_0x1A8: 8 Vector__XXX
@@ -87,7 +90,7 @@ BO_ 520 u_MS_ClimateControl_0x208: 8 Vector__XXX
  SG_ i_Recirculation : 37|1@1+ (1,0) [0|1] "" Vector__XXX
 
 BO_ 552 c_Unknown_Odometer_0x228: 8 Vector__XXX
- SG_ c_Odometer_KM_Raw   : 40|24@1+  (1,0) [0|16777215] "" Vector__XXX
+ SG_ c_Odometer_KM_Raw   : 47|24@0+  (0.1,0) [0|1677721.5] "km" Vector__XXX
 
 
 BO_ 616 c_LateMY_Unknown_0x268: 8 Vector__XXX
@@ -101,7 +104,7 @@ BO_ 680 u_MS_BCMSettings_0x2A8: 8 Vector__XXX
 BO_ 712 c_LateMY_Unknown_0x2C8: 8 Vector__XXX
 BO_ 714 c_LateMY_Unknown_0x2CA: 8 Vector__XXX
 BO_ 744 c_Unknown_Odometer_0x2E8: 8 Vector__XXX
- SG_ c_Odometer_KM_Raw   : 40|24@1+  (1,0) [0|16777215] "" Vector__XXX
+ SG_ c_Odometer_KM_Raw   : 47|24@0+  (0.1,0) [0|1677721.5] "km" Vector__XXX
 
 BO_ 776 c_LateMY_Unknown_0x308: 8 Vector__XXX
 
@@ -127,11 +130,13 @@ BO_ 840 c_MS_IPC_Unknown_0x348: 8 Vector__XXX
 BO_ 848 c_LateMY_Unknown_0x350: 8 Vector__XXX
 BO_ 872 c_LateMY_Unknown_0x368: 8 Vector__XXX
 BO_ 888 c_MS_IPC_ClockMinSec_0x378: 8 Vector__XXX
- SG_ i_Clock_Minutes : 48|8@1+ (1,0) [0|59] "min" Vector__XXX
- SG_ i_Clock_Seconds : 56|8@1+ (1,0) [0|59] "s" Vector__XXX
+ SG_ c_Clock_Hours : 40|7@1+ (1,0) [0|23] "h" Vector__XXX
+ SG_ c_Clock_Minutes : 48|8@1+ (1,0) [0|59] "min" Vector__XXX
+ SG_ c_Clock_Seconds : 56|8@1+ (1,0) [0|59] "s" Vector__XXX
 
 BO_ 904 c_MS_IPC_Odometer_0x388: 8 Vector__XXX
- SG_ c_Odometer_KM_Raw   : 40|24@1+  (1,0) [0|16777215] "" Vector__XXX
+ SG_ c_Odometer_KM_Raw   : 47|24@0+  (0.1,0) [0|1677721.5] "km" Vector__XXX
+ SG_ c_TripAvgFuelEconomy_MPG : 32|8@1+ (0.1,0) [0|25.5] "mpg" Vector__XXX
 
 
 BO_ 918 u_MS_WarningState_0x396: 8 Vector__XXX
@@ -142,7 +147,8 @@ BO_ 919 c_MS_IPC_Unknown_0x397: 8 Vector__XXX
 
 BO_ 952 c_LateMY_Unknown_0x3B8: 8 Vector__XXX
 BO_ 956 c_MS_IPC_Unknown_0x3BC: 8 Vector__XXX
-BO_ 968 c_MS_IPC_Unknown_0x3C8: 8 Vector__XXX
+BO_ 968 c_MS_IPC_TripInfo_0x3C8: 8 Vector__XXX
+ SG_ c_TripDistance_Miles : 47|24@0+ (0.1,0) [0|1677721.5] "mi" Vector__XXX
 
 BO_ 1024 c_MS_CCF_Block1_0x400: 8 Vector__XXX
  SG_ i_CCF_LineNumber : 0|8@1+ (1,0) [0|255] "" Vector__XXX
@@ -216,18 +222,19 @@ BO_ 1183 c_LateMY_Unknown_0x49F: 8 Vector__XXX
 BO_ 1200 c_LateMY_Unknown_0x4B0: 8 Vector__XXX
 BO_ 1226 c_MS_IPC_Unknown_0x4CA: 8 Vector__XXX
 BO_ 1257 c_MS_IPC_ClockMinSec_0x4E9: 8 Vector__XXX
- SG_ i_Clock_Minutes : 48|8@1+ (1,0) [0|59] "min" Vector__XXX
- SG_ i_Clock_Seconds : 56|8@1+ (1,0) [0|59] "s" Vector__XXX
+ SG_ c_Clock_Hours : 40|7@1+ (1,0) [0|23] "h" Vector__XXX
+ SG_ c_Clock_Minutes : 48|8@1+ (1,0) [0|59] "min" Vector__XXX
+ SG_ c_Clock_Seconds : 56|8@1+ (1,0) [0|59] "s" Vector__XXX
 BO_ 1264 c_MS_IPC_Unknown_0x4F0: 8 Vector__XXX
-BO_ 1276 c_LateMY_Unknown_0x4FC: 8 Vector__XXX
+BO_ 1276 c_MS_ICP_SetTime_0x4FC: 8 Vector__XXX
+ SG_ c_SetTime_Hours : 24|8@1+ (1,0) [0|23] "h" Vector__XXX
+ SG_ c_SetTime_Minutes : 32|8@1+ (1,0) [0|59] "min" Vector__XXX
+ SG_ c_SetTime_Seconds : 40|8@1+ (1,0) [0|59] "s" Vector__XXX
+ SG_ c_SetTime_Request : 48|1@1+ (1,0) [0|1] "" Vector__XXX
 
 BO_ 296 c_MS_IPC_MemorySettingsMessages_0x128: 8 Vector__XXX
- SG_ c_Memory1Recalled : 51|1@1+ (1,0) [0|1] "" Vector__XXX
- SG_ c_Memory2Recalled : 52|1@1+ (1,0) [0|1] "" Vector__XXX
- SG_ c_Memory3Recalled : 51|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ c_Memory1Saved : 59|1@1+ (1,0) [0|1] "" Vector__XXX
- SG_ c_Memory2Saved : 60|1@1+ (1,0) [0|1] "" Vector__XXX
- SG_ c_Memory3Saved : 59|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ c_MemoryRecalled : 51|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ c_MemorySaved : 59|2@1+ (1,0) [0|3] "" Vector__XXX
 
 BO_ 1281 c_MS_IPC_Unknown_0x501: 8 Vector__XXX
 BO_ 1282 c_MS_HDM_Status_0x502: 8 Vector__XXX
@@ -318,12 +325,12 @@ CM_ BO_ 264 "c_MS_IPC_Unknown_0x108: BENCH-CONFIRMED 2026-08-16 (validate_rpm_mi
 CM_ BO_ 424 "c_MS_RJB_BMS_Battery_0x1A8: RJB->cluster MS-CAN message carrying Battery Monitor System (BMS) data. Source per X250 Body Electrical workshop manual (Battery Monitor System.pdf): BMS (in the negative battery cable) measures V+I and computes SOC+SOH, sends to the RJB over LIN, RJB relays on MS-CAN. The cluster is the MS<->HS gateway and forwards battery condition to the ECM on HS (BENCH-CONFIRMED 2026-08-16, validate_battery_relay_hs.py: byte3 voltage -> HS 0x257 byte1; byte5 current -> HS 0x217 byte4, both 1:1). Byte structure (candump + bench): no rolling counter (static per-frame). byte1 = charge-state/validity (0x11 idle: b5=0, b4 parked 0x0E; 0x25/0x2D charging: b5=live current, b4=live). byte3 = battery voltage (fine, 0.05 V/bit). byte4 = coarse voltage (~0.166 V/bit, b4~=0.30*b3-10.3, corr 0.91 in charging state; tracks voltage not current) -- candidate CHARGING/generator voltage vs b3 battery voltage (manual distinguishes them; system defaults to a fixed 13.7 V charging voltage on BMS comms loss). byte5 = charging current (A = b5-127). Expect SOC/SOH too -- they vary slowly, candidates for the per-session-stable bytes b2/b6/b7. NOTE: 'Battery Not Charging' LCD indicates GENERATOR OR BMS faults; sweeping this frame's voltage 11-15V did NOT clear it on an IPC-only bench because the generator side comes from the ECM over HS CAN (absent on the bench). Confirmed present in candump-2026-07-16_213719.log (late MY XF250).";
   
 CM_ BO_ 488 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
-CM_ BO_ 552 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
+CM_ BO_ 552 "c_Unknown_Odometer_0x228: observed in candump-2026-07-16_213719.log (late-MY XF250, i_ -- donor capture, not our MY2014 bench). Bytes 5-7 carry the odometer field IDENTICAL to 0x188 b4-6 / 0x388 b5-7 in the same capture (all four = 12 ED 49). ENDIANNESS SET BE x0.1 km 2026-09-04 by identity to the bench-confirmed 0x188/0x388 field (BE = 124039.3 km; LE ~4.8M km is nonsense). Not independently bench-read here.";
 CM_ BO_ 616 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
 CM_ BO_ 632 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
 CM_ BO_ 712 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
 CM_ BO_ 714 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
-CM_ BO_ 744 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
+CM_ BO_ 744 "c_Unknown_Odometer_0x2E8: observed in candump-2026-07-16_213719.log (late-MY XF250, i_ -- donor capture, not our MY2014 bench). Bytes 5-7 carry the odometer field IDENTICAL to 0x188 b4-6 / 0x388 b5-7 in the same capture (all four = 12 ED 49). ENDIANNESS SET BE x0.1 km 2026-09-04 by identity to the bench-confirmed 0x188/0x388 field. Not independently bench-read here. See reports/conflicts/0744_MS_ctrlpanel_vs_odometer.md for the ctrl-panel-vs-odometer question on this ID.";
 CM_ BO_ 776 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
 CM_ BO_ 808 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
 CM_ BO_ 848 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
@@ -336,21 +343,26 @@ CM_ BO_ 1162 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
 CM_ BO_ 1167 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
 CM_ BO_ 1183 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
 CM_ BO_ 1200 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
-CM_ BO_ 1276 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
+CM_ BO_ 1276 "c_MS_ICP_SetTime_0x4FC: ICP 'Set time' -> cluster clock. Idle all-zero at ~2 Hz; on Set, one frame 00 01 01 HH MM SS 01 00 (2015MF capture: cluster 0x4E9/0x378 jump to the new time ~180 ms later). Bench-verified 2026-11-14 on the MY2014 IPC: sending 00 01 01 HH MM SS 01 00 sets the cluster clock (0x378 follows). The idle all-zero frame must follow a set; a held set bit re-applies the time each cycle and freezes the clock. Bytes 1-2 (01 01) not decoded.";
 CM_ BO_ 1310 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
 CM_ BO_ 1371 "Confirmed from candump-2026-07-16_213719.log on a late MY XF250";
 CM_ BO_ 168 "c_FSJB_DoorStatus_0x0A8: door/bonnet/trunk status INPUT the cluster consumes (from FSJB). Present in candump-2026-07-16_213719.log (late MY XF250). BENCH-CONFIRMED 2026-08-16 (validate_door_causation.py): driving this frame with byte5=0x3F then 0x3E made the cluster's HS output 0x337 byte2 follow (0x3F -> 0x3E), proving byte5 is the door mask and bit0 = Front-Left. Minimal accepted payload: byte0=0x80 (validity gate), byte2=0x10 (bong disable), byte5=door mask (bit0 FL, 0x3F=all closed).";
 CM_ BO_ 472 "c_MS_IPC_ClockCounterMirror_0x1D8: BENCH-CONFIRMED 2026-08-16 (validate_clock_counter.py). Bytes 4-7 are a 32-bit big-endian counter; pre-wake FF FF FF FF. It is the SAME counter, in lock-step, as HS 0x4FF (c_HS_IPC_RTCTimestamp) -- both started at 0x5C0BEDC4 and incremented together. Rate ~10 Hz (increment every ~100ms), measured 9.99/s here vs 10.01/s on 0x4FF -- NOT a 1 Hz seconds clock. The magnitude on the bench (0x5C0B..) resembles a Dec-2018 unix value, but the 2015MF candump-2026-07-16_213719.log has a DIFFERENT cluster reading 0x9C844D74 (~year 2053 if read as epoch) at the same 9.99/s rate -- so the date-resemblance is coincidental and it is definitively NOT unix seconds; it is a free-running counter. CROSS-REVISION VALIDATED on the 2015MF cluster (same s/w family, next revision): 0x1D8 bytes 4-7 = 32-bit BE counter at 9.99/s there too. byte0 bit6 (0x40) toggles per frame like 0x188. Cluster-owned output. SPEED HYPOTHESIS REJECTED 2026-08-16 (search_speed_mirror_ms.py): the 2007MY Rhys decode read bytes 1-2 as speed*0.0065; injecting HS 0x20B speed (needle+LCD tracked correctly) left 0x1D8 bytes 1-2 fixed at 0x0000 -- speed is mirrored on 0x028 b6-7 instead, not here.";
-CM_ BO_ 392 "c_MS_IPC_Odometer_0x188: BENCH-CONFIRMED 2026-08-16 (validate_odometer_frames.py). Bytes 4-6 (24-bit LE) = odometer raw; observed 0xD74C0A, identical to 0x388 bytes 5-7 in the same run (the two odometer frames cross-agree). byte0 bit6 (0x40) alternates every frame (i_AliveToggle_b0) -- confirmed as a per-frame toggle; whether it is alive/parity vs an odometer-update strobe is i_ (odometer was static so no update event to correlate).";
-CM_ BO_ 904 "c_MS_IPC_Odometer_0x388: BENCH-CONFIRMED 2026-08-16 (validate_odometer_frames.py). Bytes 5-7 (24-bit LE) = odometer raw; observed 0xD74C0A, identical to 0x188 bytes 4-6 -- the two odometer frames cross-agree.";
-CM_ BO_ 888 "c_MS_IPC_ClockMinSec_0x378: cluster time output. bytes 6-7 = MM:SS -- byte7 = seconds (ticks +1/sec, wraps at 60), byte6 = minutes (increments when seconds wrap). i_: byte7 as a ~1Hz counter is bench-observed (MY2014 IPC-only PowerOn capture, byte7 0->4 with byte6=0 fresh); the MM:SS wall-clock meaning is corroborated by the 2015MF candump-2026-07-16_213719.log (byte6:byte7 = 43:55 climbing, byte7 wraps 0x3b->00 lifting byte6). Same MM:SS value appears in 0x4E9 in lock-step. NOT synced to real wall time in either capture (free-running RTC) -- the RTC is set by a separate sporadic ICP 'Set time' event frame, not seen in cyclic dumps.";
-CM_ BO_ 1257 "c_MS_IPC_ClockMinSec_0x4E9: cluster time output carrying the SAME MM:SS as 0x378 (bytes 6-7, byte7=seconds wraps at 60, byte6=minutes), plus byte0=0x80, byte1 fixed. Same evidence/caveats as 0x378. i_.";
+CM_ BO_ 392 "c_MS_IPC_Odometer_0x188: BENCH-CONFIRMED. Bytes 4-6 (24-bit BIG-ENDIAN) x0.1 = odometer (km). ENDIANNESS CORRECTED 2026-09-04 (09_odo_4fb_probe.py): BE matches the UDS DID 61BB read (0x13AD3A BE = 1289530 -> 128953.0 km) and the original ~67554 km; the 2026-08-16 LE reading of the same bytes (0xD74C0A -> ~1.4M km) was the wrong byte order. Identical field to 0x388 bytes 5-7. byte0 bit6 (0x40) alternates every frame (i_AliveToggle_b0) -- a per-frame toggle; alive/parity vs odometer-update strobe is i_.";
+CM_ BO_ 904 "c_MS_IPC_Odometer_0x388: BENCH-CONFIRMED. Bytes 5-7 (24-bit BIG-ENDIAN) x0.1 = odometer (km). ENDIANNESS CORRECTED 2026-09-04 (09_odo_4fb_probe.py): BE matches the UDS DID 61BB read; the 2026-08-16 LE reading was the wrong byte order. Identical field to 0x188 bytes 4-6.";
+CM_ SG_ 904 c_TripAvgFuelEconomy_MPG "BENCH-CONFIRMED 2026-08-22. byte4 / 10 = trip average fuel economy (MPG). Exact matches: 0x16=2.2, 0x15=2.1, 0x14=2.0. Supersedes the rejected Rhys Id904.js bytes3-4 (raw&0x1FF)/10+10 formula.";
+CM_ BO_ 968 "c_MS_IPC_TripInfo_0x3C8: bytes 5-7 (24-bit BE) x0.1 = trip distance (miles) -- BENCH-CONFIRMED 2026-08-22 (0x000014 = 2.0 mi). byte2 correlates with trip Range but is NOT a clean encoding (offset drifts across trips); trip Avg-Speed not decoded here (Rhys bytes3-4 formula rejected) -- both may be cluster-computed. See frames/0968_0x3C8_MS.md.";
+CM_ SG_ 968 c_TripDistance_Miles "BENCH-CONFIRMED 2026-08-22. bytes 5-7 (24-bit BE) x0.1 = trip distance (miles); observed 0x000014 = 2.0 mi.";
+CM_ BO_ 888 "c_MS_IPC_ClockMinSec_0x378: cluster time output, bytes 5/6/7 = hours/minutes/seconds (bench-verified 2026-11-14: follows a 0x4FC set, e.g. 10 2F 09 = 16:47:09). Older note: bytes 6-7 = MM:SS -- byte7 = seconds (ticks +1/sec, wraps at 60), byte6 = minutes (increments when seconds wrap). i_: byte7 as a ~1Hz counter is bench-observed (MY2014 IPC-only PowerOn capture, byte7 0->4 with byte6=0 fresh); the MM:SS wall-clock meaning is corroborated by the 2015MF candump-2026-07-16_213719.log (byte6:byte7 = 43:55 climbing, byte7 wraps 0x3b->00 lifting byte6). Same MM:SS value appears in 0x4E9 in lock-step. NOT synced to real wall time in either capture (free-running RTC) -- the RTC is set by a separate sporadic ICP 'Set time' event frame, not seen in cyclic dumps.";
+CM_ BO_ 1257 "c_MS_IPC_ClockMinSec_0x4E9: cluster time output (~5 Hz) carrying the same hours/minutes/seconds as 0x378 in bytes 5/6/7; bench-verified 2026-11-14 (the IPC sends it with no other node on MS, and it follows a 0x4FC set). Byte0 0x80 / 0x82 seen (changes with the 12/24 h setting in a 2015MF capture; not decoded), byte1 varies. Set the clock with 0x4FC, not this frame.";
 
 CM_ BO_ 360 "c_MS_IPC_TurnIndicatorRequest_0x168: IPC-TRANSMITTED (TX by the cluster on MS). Turn-indicator REQUEST sent to the CJB, derived from the analog Direction-Indicator resistor-ladder switch on cluster pin C2LF27/1 (with SW_RET return). byte0 = decoded DI switch state; it changes across 0x08-0x0C as the DI-line resistance changes. BENCH-CONFIRMED: ~1kR = OFF (0x08), ~220R = LEFT (0x0A), open-circuit = 0x0B. RIGHT (470R) and short states not yet captured but expected within the 0x08-0x0C range. Bytes 1-7 static in captures (example: 08 00 00 FF FF 00 7B FF). Firmware: DI decode is threshold descriptor sid 0x04 (ADC thresholds 328/616/728/868 -> 5 states short/LEFT/OFF/RIGHT/open); an unwired stalk floats to the open band, which also sets DTC 9D3615 'Turn indicator open circuit'. NOTE: this is the cluster's turn-switch READING output; the green turn TELLTALES themselves are flashed by RJB/RSJB ON/OFF timing (0x048/0x068), and hazards are commanded by the CJB (both arrows).";
 CM_ SG_ 360 c_TurnSwitchState "byte0 decoded Direction-Indicator switch state. Confirmed: 0x08=OFF(~1kR), 0x0A=LEFT(~220R), 0x0B=open. Full observed range 0x08-0x0C; RIGHT(470R)/short unconfirmed.";
 
 VAL_ 136 c_PowerMode 0 "IgnitionOff" 4 "Accessory" 6 "IgnitionOn" 7 "EngineRunning" 9 "EngineCranking" ;
 VAL_ 360 c_TurnSwitchState 8 "OFF_Neutral" 10 "LEFT" 11 "OpenCircuit_Fault" ;
+VAL_ 296 c_MemoryRecalled 0 "None" 1 "Memory1Recalled" 2 "Memory2Recalled" 3 "Memory3Recalled" ;
+VAL_ 296 c_MemorySaved 0 "None" 1 "Memory1Saved" 2 "Memory2Saved" 3 "Memory3Saved" ;
 
 CM_ BO_ 296 "c_MS_IPC_MemorySettingsMessages_0x128: Seat/steering-column/mirror memory settings LCD messages. BENCH-CONFIRMED 2026-08-16: bit 51 = 'Memory 1 Settings Recalled', bit 52 = 'Memory 2 Settings Recalled', both bits 51+52 = 'Memory 3 Settings Recalled'. Bit 59 = 'Memory 1 Settings Saved' + bong, bit 60 = 'Memory 2 Settings Saved' + bong, both bits 59+60 = 'Memory 3 Settings Saved' + bong. Frame is stateless message-trigger: no counter/checksum. Frequency u_.";
 CM_ SG_ 296 c_Memory1Recalled "Bit 51. LCD message: 'Memory 1 Settings Recalled'.";

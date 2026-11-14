@@ -157,13 +157,13 @@ VAL_ 1011 Mode
  16 "Unknown_Mode_10";
 
 
-CM_ SG_ 1011 c_GearboxFaultAvoid_Byte0 "Bench-confirmed transmit value 0x10 (mask 0x10 set, all other bits clear) -- satisfies the byte0-mask-0x10 Gearbox Fault avoidance condition documented in the message comment. Passive captures observed 0x7C (0x5C for Park) instead, which also satisfies the mask; the simplified 0x10 constant is the bench-confirmed value for transmission.";
-CM_ SG_ 1011 c_GearboxFaultAvoid_Byte1 "Bench-confirmed transmit value 0x04 (mask 0x04 set, all other bits clear) -- satisfies the byte1-mask-0x04 Gearbox Fault avoidance condition documented in the message comment. Passive captures observed 0x24/0x25/0x66 instead, which also satisfy the mask; the simplified 0x04 constant is the bench-confirmed value for transmission.";
+CM_ SG_ 1011 c_GearboxFaultAvoid_Byte0 "Bench-confirmed transmit value 0x10 (mask 0x10 set, all other bits clear) -- satisfies the byte0-mask-0x10 Gearbox Fault avoidance condition documented in the message comment. Passive captures observed 0x7C (0x5C for Park) instead, which also satisfies the mask; the simplified 0x10 constant is the bench-confirmed value for transmission. Bits 0-1 = upshift prompt: value 1 turns the manual gear number and the Dynamic chequered flag amber (bench-confirmed 2026-11-13, byte0 0x7C -> 0x7D in Sport M7, Dynamic; back to blue at 0x7C; the cluster does not derive it from rpm). Value 2 untested.";
+CM_ SG_ 1011 c_GearboxFaultAvoid_Byte1 "Bench-confirmed transmit value 0x04 (mask 0x04 set, all other bits clear) -- satisfies the byte1-mask-0x04 Gearbox Fault avoidance condition documented in the message comment. Passive captures observed 0x24/0x25/0x66 instead, which also satisfy the mask; the simplified 0x04 constant is the bench-confirmed value for transmission. Setting bit 0x08 (0x24 -> 0x2C) raises GEARBOX FAULT, bench-confirmed 2026-11-13.";
 CM_ SG_ 1011 Checksum "Byte3 = Byte2 + Mode(byte6) + ManualGear(byte7) + 2, mod 256. Bench-confirmed formula, generalizes the gear-dependent offsets in the message comment.";
 CM_ SG_ 1011 B4_Complement "Byte4 = bitwise NOT of Mode (byte6). Bench-confirmed.";
 CM_ SG_ 1011 B5_Complement "Byte5 = bitwise NOT of ManualGear (byte7). Bench-confirmed.";
 CM_ SG_ 1011 Mode "Byte6. Normal selector: Reverse=1, Neutral=2, Drive=4, Sport=8. Also held at 8 (constant) while in Manual mode, with the specific gear carried in ManualGear (byte7) instead.";
-CM_ SG_ 1011 ManualGear "Byte7. 0x00 in normal (non-manual) selector. In Manual mode: M1=1, M2=2, M3=4, M4=8, M5=16, M6=32, Sport=64 (0x40, selects Sport mode), NoSelection=128 (0x80) -- also the value used by Park (with Mode/byte6=0).";
+CM_ SG_ 1011 ManualGear "Byte7. 0x00 in normal (non-manual) selector. In Manual mode: M1=1, M2=2, M3=4, M4=8, M5=16, M6=32, M7=33 (0x21), M8=34 (0x22), Sport=64 (0x40, selects Sport mode), NoSelection=128 (0x80) -- also the value used by Park (with Mode/byte6=0). M7/M8 bench-confirmed 2026-11-13 (Mode 0x08, ManualGear 0x21/0x22 -> strip showed 7/8); values from the IPC firmware gear table {01,02,04,08,10,20,21,22}. Bit 0x40 together with a gear (e.g. 0x61, 0x41; Mode 0x08) replaces the large gear number with the Jaguar leaper icon while the strip still marks the gear, bench-confirmed 2026-11-13.";
 
 VAL_ 1011 ManualGear
  1 "M1"
@@ -172,6 +172,8 @@ VAL_ 1011 ManualGear
  8 "M4"
  16 "M5"
  32 "M6"
+ 33 "M7"
+ 34 "M8"
  64 "Sport"
  128 "NoSelection"
 ;
@@ -286,6 +288,18 @@ BO_ 1205 c_HS_ASL_Faults_0x4B5: 8 Vector__XXX
  SG_ c_PleaseWaitColdStartInProgress_Msg : 27|1@1+ (1,0) [0|1] "" Vector__XXX
  SG_ c_ASL_Indicator : 31|1@1+ (1,0) [0|1] "" Vector__XXX
 
+BO_ 1216 i_HS_ChargingStatus_0x4C0: 8 Vector__XXX
+ SG_ c_ChargingSystemOk : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1221 c_HS_EcoStopStartStatus_0x4C5: 8 Vector__XXX
+ SG_ c_EcoIndicatorBit48 : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ c_EcoIndicatorBit49 : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ c_EcoIndicatorBit50 : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ c_EcoRestartRequired : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ c_EcoStopStartOff : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ c_EcoStopStartOn : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ c_EcoStopStartValid : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+
 BO_ 1237 c_HS_ECM_ETM_Status_0x4D5: 8 Vector__XXX
  SG_ c_EngineOilLevelMonitorSystemFault_Msg : 24|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ c_WaterInFuelSeeHandbook_Msg : 31|1@1+ (1,0) [0|1] "" Vector__XXX
@@ -295,8 +309,8 @@ BO_ 1271 i_HS_IPC_OdometerOrLifetime_0x4F7: 8 Vector__XXX
  SG_ i_Field1 : 39|16@0+ (1,0) [0|65535] "" Vector__XXX
  SG_ i_Field2 : 55|16@0+ (1,0) [0|65535] "" Vector__XXX
 
-BO_ 1275 i_HS_IPC_OdometerCount_0x4FB: 8 Vector__XXX
- SG_ i_OdometerIncrementPulse : 0|8@0+ (1,0) [0|255] "" Vector__XXX
+BO_ 1275 c_HS_IPC_OdometerWheelInput_0x4FB: 8 Vector__XXX
+ SG_ c_WheelQuadrature_4x2bit : 0|8@0+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 1279 c_HS_IPC_RTCTimestamp_0x4FF: 8 Vector__XXX
  SG_ c_ClockCounter_32 : 39|32@0+ (1,0) [0|4294967295] "count" Vector__XXX
@@ -334,18 +348,14 @@ BO_ 851 i_HS_GearSelector_0x353: 8 Vector__XXX
  SG_ i_Gear : 27|4@0+ (1,0) [0|15] "" Vector__XXX
 
 BO_ 853 c_HS_IPC_EngineTemperatureWarnings_0x355: 8 Vector__XXX
- SG_ c_EngineOverheat_Red : 46|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ c_EngineOverheat_Red_Alt : 43|3@1+ (1,0) [0|7] "" Vector__XXX
- SG_ c_EngineTemperatureHigh_Yellow : 42|6@1+ (1,0) [0|63] "" Vector__XXX
+ SG_ c_EngineTempWarning : 42|6@1+ (1,0) [0|63] "" Vector__XXX
 
 BO_ 953 c_HS_EPB_ParkBrakeWarnings_0x3B9: 8 Vector__XXX
  SG_ c_BongSound : 40|1@1+ (1,0) [0|1] "" Vector__XXX
  SG_ c_BeepBeepSound : 41|1@1+ (1,0) [0|1] "" Vector__XXX
  SG_ c_ParkBrakeFault_Yellow : 48|1@1+ (1,0) [0|1] "" Vector__XXX
  SG_ c_CannotApplyFootbrake_Red : 49|1@1+ (1,0) [0|1] "" Vector__XXX
- SG_ c_ParkBrakeApplied_Red : 56|1@1+ (1,0) [0|1] "" Vector__XXX
- SG_ c_BrakeWarningIndicator_Mask0x04 : 58|1@1+ (1,0) [0|1] "" Vector__XXX
- SG_ c_ApplyFootAndParkBrake_Yellow : 57|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ c_BrakeWarningState : 56|4@1+ (1,0) [0|15] "" Vector__XXX
 
 BO_ 979 i_HS_TransmissionOilTemp_0x3D3: 8 Vector__XXX
  SG_ i_TransmissionOilTemp : 39|8@0+ (1,-40) [-40|214] "degC" Vector__XXX
@@ -358,6 +368,8 @@ VAL_ 1013 c_EngineOilLevelStatus
     2 "CriticallyLow"
     3 "High"; 
 
+VAL_ 853 c_EngineTempWarning 45 "EngineTemperatureHigh_Yellow" 46 "EngineOverheat_Red_Alt" ;
+VAL_ 953 c_BrakeWarningState 1 "ParkBrakeApplied_Red" 4 "BrakeWarningIndicator" 6 "ApplyFootAndParkBrake_Yellow" 10 "BrakeWarningIndicator_0x0A" 11 "BrakeWarningIndicator_0x0B" ;
 VAL_ 1205 c_EngineOilLevelMonitorSystemFault_Msg
     0  "NoFault"
     15 "Fault";
@@ -371,7 +383,7 @@ CM_ BO_ 535 "c_HS_IPC_BatteryCurrentRelay_0x217: cluster-originated, ~8ms. NOT a
 CM_ BO_ 580 "u_NightLight_0x244: UNCONFIRMED, sourced from forum discussion (no direct citation given, treat as third-hand until traced to source). Claimed: byte0=0xF7 + byte1=0x40 = night light ON; byte0=0x00 + byte1=0x40 = night light OFF. Not yet bench-tested on the XF250 cluster.";
 CM_ BO_ 599 "c_HS_IPC_RTCClock_0x257: Cluster-originated RTC/clock broadcast. BENCH-DECODED 2026-08-16 (validate_rtc_0x257.py, MY2014, fully awake + both buses drained). Stable payload FF 78 22 <b3> 19 06 <b6> E0. byte0/2 = FF/22 fixed header (NOT time). BYTE1 CORRECTED 2026-08-16: it is NOT a fixed header -- it is the relayed BATTERY VOLTAGE (c_BatteryVoltage_Relay, V=byte1*0.05+6). It read 0x78 (=12.0V) during the RTC test only because the battery was static; validate_battery_relay_hs.py injected MS 0x1A8 and byte1 tracked it 1:1 (r_volt=1.000). The cluster ingests 0x1A8 and relays voltage here (current -> HS 0x217 byte4). With no 0x1A8 on the bus, byte1 shows the cluster's own local reading (~12V) -- the local-vs-relayed pair is the comparison behind 'Battery Not Charging'. byte6 = 8-bit rolling counter +1/frame, wraps 0..255 (c_RTC_FrameCounter_8 -- the real counter). byte3 = 4-bit derived nibble = (byte6+10) mod 16 (c_RTC_DerivedNibble). byte4=0x19=25 and byte5=0x06=6 are fixed and are a PLAUSIBLE day/month (i_RTC_Day/i_RTC_Month) -- but the RTC is NOT set to a known time (showed 25 Jun while real date 16 Aug), so this is i_: positions are a valid day/month, meaning unconfirmed until the RTC is set to a known date. byte7 = 0xE0/0xC0 (bit5 toggles on repeated frames), status/validity u_. CORRECTION: the earlier DBC put RTC_FrameCounter on byte3 and called byte6 RTC_Check; that (and byte4=0xD8 'can't be a day') came from cross-platform, non-MY2014 candumps and is retracted -- MY2014 has the 8-bit counter on byte6 and byte3 as the derived nibble.";
 
-CM_ BO_ 661 "c_RPM_0x295: CONFIRMED, facelift XF250. Bytes 6-7 (BE): raw16 = 0x8000 + rpm (rpm < 0x2000). byte5 = 0xFF - byte7 (verified across 284+ samples). Re-confirmed via a fresh bench log (1783240316614_RPM.csv): manually replaying the frame blipped the tach to exactly 724 RPM repeatedly (0x82D4 & 0x1FFF = 0x02D4 = 724), matching the original decode exactly. Requires 0x4D5 (ECM presence) to be trusted -- without it, RPM RAW reads as the invalid sentinel in ETM regardless of what''s sent on 0x295 itself. BATTERY-WARNING GATE (from L322/L405/XJ CAN code docs, review 2026-08-16): the 'battery/charging' warning is RPM-gated -- shown 'if the rpm is less than 0x190 (375 rpm)'. So with RPM=0/absent (as in the MS 0x1A8 voltage-sweep bench test) the cluster treats the engine as not running and asserts 'Battery Not Charging' regardless of the injected battery voltage. Untested hypothesis for clearing it: send RPM > 375 here (with 0x4D5) AND the 0x215 charging-fault bit clear -- to be bench-verified.";
+CM_ BO_ 661 "c_RPM_0x295: CONFIRMED, facelift XF250. Bytes 6-7 (BE): raw16 = 0x8000 + rpm (rpm < 0x2000). byte5 = 0xFF - byte7 -- this is the low byte of a fuller relationship: bytes 4-5 (big-endian) = 0xFFFF - rpm, the ones-complement of the RPM value (verified 285/285 samples, L322 RPM.csv). byte1 = rolling counter, high nibble fixed 0x3, low nibble 0x0-0xE (15-value wrap). Re-confirmed via a fresh bench log (1783240316614_RPM.csv): manually replaying the frame blipped the tach to exactly 724 RPM repeatedly (0x82D4 & 0x1FFF = 0x02D4 = 724), matching the original decode exactly. Requires 0x4D5 (ECM presence) to be trusted -- without it, RPM RAW reads as the invalid sentinel in ETM regardless of what''s sent on 0x295 itself. BATTERY-WARNING GATE (from L322/L405/XJ CAN code docs, review 2026-08-16): the 'battery/charging' warning is RPM-gated -- shown 'if the rpm is less than 0x190 (375 rpm)'. So with RPM=0/absent (as in the MS 0x1A8 voltage-sweep bench test) the cluster treats the engine as not running and asserts 'Battery Not Charging' regardless of the injected battery voltage. Untested hypothesis for clearing it: send RPM > 375 here (with 0x4D5) AND the 0x215 charging-fault bit clear -- to be bench-verified.";
 CM_ BO_ 665 "u_GearKnobModule_0x299: From the same facelift logs. Completely static payload (00 00 00 00 00 00 18 74) across all observed gear states and the wake sequence, ~65-100ms interval. Undecoded -- possibly a module identity/capability frame rather than a state broadcast, given it never changes.";
 CM_ BO_ 667 "c_EBD_Status_0x29B: CONFIRMED by bench test -- payload 3F FE 00 70 20 03 00 00 clears the EBD FAULT warning. Also involved in clearing the BRAKE warning indicator, but that required BOTH this frame AND shorting pins 1 & 25 on cluster connector B (the Brake Fluid Switch, normally-closed) -- the brake warning is not resolved by CAN data alone, it also needs the physical brake fluid level switch satisfied. This exact payload matches the static baseline this project had already been using for 0x29B before this confirmation (previously logged as unconfirmed/no-effect-alone in earlier isolation tests -- now confirmed effective, at least for EBD, once combined with other frames now active (0x3EB, 0x39A, 0x3F3, etc.) and/or the physical brake switch fix). Speed encoding in bytes 6-7 (currently 0x00 0x00) still unconfirmed for its own sake -- this promotion is specifically for the EBD/brake warning effect, not a claim that speed itself is solved.";
 CM_ BO_ 672 "i_GearKnobStatus_0x2A0: From the same facelift XF250 gear-knob logs as 0x3F3/0x312, NOT yet independently bench-tested. ~1.6-1.8ms interval (fast). byte0 static 0x00, byte1 is a 15-value rolling counter (0x60-0x6E), byte2 = byte1 + 0x22 (constant offset), byte3 static 0x00, byte7 static 0x21 regardless of gear. Bytes 4-6 carry gear state, two combos observed: Park = 80 FF 7F, Reverse-ish = 00 FE FF (captured during a wake/raise/reverse/park sequence -- gear correlation inferred from sequence position, not independently confirmed against a labelled state). Likely a second, faster gear/knob-position broadcast alongside 0x3F3 -- role vs 0x3F3 not yet understood (redundant status vs a different consumer module). CONFIRMED ''not needed'' for core gear-selector function per SomersetEV/LandRover-rotary-gear-change (explicitly marked ''(Not needed)'' with a matching byte table for bytes 3-6). Low priority for further decode work.";
@@ -465,6 +477,7 @@ CM_ BO_ 1149 "u_Unknown_0x47D: Burst pattern at startup only, settles to 00 00 B
 
 CM_ BO_ 1205 "c_ASL_LED_0x4B5: CONFIRMED toggle, sourced from VanGogh/GSM forum table (forums.moderndaymods.com). VanGogh is a different person from Tom-evnut (gear-knob repo author) -- both posted in the same openinverter.org GSM thread but are separate contributors. byte3=0x00 = ASL LED off, byte3=0x80 = ASL LED on, rest of payload zero in both. ASL likely ''Adaptive/Automatic Speed Limiter''. Not yet independently bench-tested on the XF250 facelift cluster. PROVENANCE NOTE: same as 0x3EB -- this is the GSM console''s own ASL button backlight, on hardware we don''t have, tested by someone else years ago. Not verified against the XF250 cluster''s own displays/icons.";
 CM_ BO_ 1237 "c_ECM_Status_0x4D5: CONFIRMED by bench test -- drives ECM module status (same FAULTY -> CONNECTED -> MISSING pattern). MAJOR CROSS-DEPENDENCY: also required for RPM (0x295) to be trusted -- ETM RPM RAW reads the invalid sentinel without this frame present, regardless of 0x295 content. ALSO enables the fuel rolling count (previously logged as broken/invalid in ETM Rolling Counts test) -- this may fully explain that earlier issue without 0x513 needing an internal counter of its own; revisit once 0x4D5 is part of the standard baseline. Sample payload from bench log: 02 A7 24 0C 60 F4 92 28 (settled/repeated value) -- byte0 and byte2 showed minor variation earlier in the same log (04/02, 3C/41/A7, 28/27/25/24), structure not yet decoded. ALSO CARRIES ENGINE TEMPERATURE: not sending this frame causes an Engine Temperature Indication Fault and lights the MIL lamp -- matches the workshop manual PDF (''ENGINE TEMPERATURE INDICATION FAULT: engine temperature signal is no longer being received''). Exact byte/bit for the temperature value not yet isolated within this frame''s undecoded structure.";
+CM_ BO_ 1275 "c_HS_IPC_OdometerWheelInput_0x4FB: odometer wheel-rotation input consumed by the IPC. BENCH-CONFIRMED 2026-09-04 (09_odo_4fb_probe.py): byte0 carries quadrature wheel channels (modelled 4 wheels x 2 bits, phase A/B; exact pairing beyond the low pair is i_). Valid quadrature transitions (Gray sequence 00->01->11->10) accumulate the odometer (MS 0x188/0x388); the illegal 00<->FF simultaneous flip nets zero. Requires full HS driving context to accumulate. BOTH directions increment -- no decrement path via 0x4FB. Distance-per-rev scaled by CCF PARAM_CCF_TYRE_DYNAMIC_ROLLING_RADIUS; exact per-transition distance not yet pinned. MOVES THE REAL ODOMETER (up-only) -- transmit only deliberately.";
 CM_ BO_ 1279 "c_HS_IPC_RTCTimestamp_0x4FF: Cluster-originated 32-bit clock counter (bytes 4-7, big-endian). BENCH-CONFIRMED 2026-08-16 (validate_clock_counter.py): increments ~10 Hz (every ~100ms; measured 10.01/s), and is the SAME counter, in lock-step, as MS 0x1D8 (both started 0x5C0BEDC4). NOT a 1 Hz seconds clock -- the earlier ''unix epoch seconds'' unit is corrected to a counter. Cluster-owned: observe only.";
 
 CM_ SG_ 1279 c_ClockCounter_32 "32-bit big-endian counter, bytes 4-7. Magnitude resembles a unix-epoch-seconds value (~Dec 2018, likely the last-seen-RTC seed on a long-stored unit), but the observed ~10 Hz tick rules out a live seconds clock -- do NOT decode as wall-clock seconds. Mirrored on MS 0x1D8. Relationship to the 0x257 clock frame not yet established.";
